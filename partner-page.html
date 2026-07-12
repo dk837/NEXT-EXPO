@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Partner with NEXT | NEXT Food Expo</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; padding: 50px 5%; }
+        .form-container { max-width: 600px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #e52d2e; margin-bottom: 10px; text-transform: uppercase; }
+        p { color: #555; margin-bottom: 30px; }
+        
+        label { display: block; margin-bottom: 8px; font-weight: bold; font-size: 0.9rem; }
+        input, textarea { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 2px; box-sizing: border-box; }
+        
+        .submit-btn { 
+            background: #88c63e; /* Matches your partner button color */
+            color: white; padding: 18px; border: none; cursor: pointer; 
+            font-weight: bold; width: 100%; text-transform: uppercase; 
+            border-radius: 2px; transition: 0.3s;
+        }
+        .submit-btn:hover { background: #76af36; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>PARTNER WITH NEXT</h2>
+    <p>Strategic partnership opportunities put your brand in front of the decision-makers shaping the future of food and hospitality.</p>
+    
+    <form id="partnerForm">
+        <label>Company Name</label>
+        <input type="text" id="companyName" required>
+
+        <label>Company Website</label>
+        <input type="url" id="website" placeholder="https://">
+
+        <label>Email Address</label>
+        <input type="email" id="email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone" required>
+
+        <label>Message</label>
+        <textarea id="message" rows="5" placeholder="Tell us about your goals..."></textarea>
+
+        <button type="submit" class="submit-btn">Submit Inquiry</button>
+    </form>
+</div>
+
+<script type="module">
+    import { saveApplication } from './js/firebase-utils.js';
+
+    document.getElementById('partnerForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const payload = {
+            companyName: document.getElementById('companyName').value.trim(),
+            website: document.getElementById('website').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            phone: document.getElementById('phone').value.trim(),
+            message: document.getElementById('message').value.trim()
+        };
+
+        try {
+            await saveApplication('partnerApplications', payload);
+            alert('Thank you! Your partnership inquiry has been submitted.');
+            window.location.href = 'index.html';
+        } catch (error) {
+            console.error('Partner submission failed:', error);
+            alert('There was a problem submitting your partnership inquiry. Please try again.');
+        }
+    });
+</script>
+
+</body>
+</html>

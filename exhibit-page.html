@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXT Food Expo - 2026 Exhibitor Application</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/form-handler.js" defer></script>
+</head>
+<body>
+
+    <main class="app-container">
+        <div class="form-wrapper">
+            
+            <div class="form-sidebar">
+                <div class="brand-logo">
+                    <span class="n">N</span><span class="e">E</span>
+                    <span class="x">X</span><span class="t">T</span>
+                    <div class="sub-brand">FOOD EXPO</div>
+                </div>
+                <h2 class="sidebar-title">2026 EXHIBITOR<br>APPLICATION</h2>
+                <div class="event-details">
+                    <p class="dates">SEPT 13-14, 2026</p>
+                    <p class="venue">BMO CENTRE<br>CALGARY, AB</p>
+                </div>
+            </div>
+
+            <div class="form-content-area">
+                <form id="multi-step-form" onsubmit="return false;">
+                    
+                    <div class="form-step active-step" data-step="1">
+                        <div class="input-group">
+                            <label for="companyName">Company Name *</label>
+                            <input type="text" id="companyName">
+                        </div>
+                        <div class="input-group">
+                            <label for="displayName">Displayed Company Name (Optional)</label>
+                            <input type="text" id="displayName">
+                        </div>
+                        <div class="input-group">
+                            <label for="companyWebsite">Company Website *</label>
+                            <input type="text" id="companyWebsite">
+                        </div>
+                        <div class="input-group">
+                            <label for="streetAddress">Street Address *</label>
+                            <input type="text" id="streetAddress">
+                        </div>
+                        <div class="grid-2col">
+                            <div class="input-group">
+                                <label for="city">City *</label>
+                                <input type="text" id="city">
+                            </div>
+                            <div class="input-group">
+                                <label for="province">Province/State *</label>
+                                <input type="text" id="province">
+                            </div>
+                        </div>
+                        <div class="grid-2col">
+                            <div class="input-group">
+                                <label for="country">Country *</label>
+                                <input type="text" id="country">
+                            </div>
+                            <div class="input-group">
+                                <label for="zip">Postal/Zip Code *</label>
+                                <input type="text" id="zip">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-step" data-step="2">
+                        <h3 class="section-divider-title">Primary Contact</h3>
+                        <div class="grid-2col">
+                            <div class="input-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName">
+                            </div>
+                            <div class="input-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName">
+                            </div>
+                        </div>
+                        <div class="grid-2col">
+                            <div class="input-group">
+                                <label for="title">Title *</label>
+                                <input type="text" id="title">
+                            </div>
+                            <div class="input-group">
+                                <label for="email">Email *</label>
+                                <input type="text" id="email">
+                            </div>
+                        </div>
+                        <div class="grid-2col">
+                            <div class="input-group">
+                                <label for="phone">Phone Number *</label>
+                                <div class="phone-wrapper">
+                                    <select id="countryCode">
+                                        <option value="CA">CA 🇨🇦</option>
+                                        <option value="US">US 🇺🇸</option>
+                                    </select>
+                                    <input type="text" id="phone" placeholder="403-555-0199">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="phoneExt">Phone Ext.</label>
+                                <input type="text" id="phoneExt">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-step" data-step="3">
+                        <div class="input-group">
+                            <label class="block-label">Business Category (Check all that apply) *</label>
+                            <div class="checkbox-list-container">
+                                <label><input type="checkbox" name="businessCategory" value="Beverage"> Beverage</label>
+                                <label><input type="checkbox" name="businessCategory" value="Equipment"> Equipment</label>
+                                <label><input type="checkbox" name="businessCategory" value="Food"> Food</label>
+                                <label><input type="checkbox" name="businessCategory" value="Technology"> Technology</label>
+                                <label><input type="checkbox" name="businessCategory" value="Apparel"> Apparel</label>
+                                <label><input type="checkbox" name="businessCategory" value="Association"> Association</label>
+                                <label><input type="checkbox" name="businessCategory" value="Furniture and decor"> Furniture and decor</label>
+                                <label><input type="checkbox" name="businessCategory" value="Broker"> Broker</label>
+                                <label><input type="checkbox" name="businessCategory" value="Service"> Service</label>
+                                <label><input type="checkbox" name="businessCategory" value="Other"> Other</label>
+
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="block-label">Will your booth require dedicated booth utilities? *</label>
+                            <div class="checkbox-list-container">
+                                <label><input type="checkbox" name="dedicatedServices" value="Drain"> Drain</label>
+                                <label><input type="checkbox" name="dedicatedServices" value="Gas"> Gas</label>
+                                <label><input type="checkbox" name="dedicatedServices" value="Water"> Water</label>
+                                <label><input type="checkbox" name="dedicatedServices" value="None"> None</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-step" data-step="4">
+                        <div class="input-group">
+                            <label class="block-label">Are you interested in Lead Capture? *</label>
+                            <div class="radio-group-container">
+                                <label><input type="radio" name="leadCapture" value="Yes"> Yes</label>
+                                <label><input type="radio" name="leadCapture" value="No"> No</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-step" data-step="5">
+                        <div class="info-rate-box">
+                            <h4>NEXT Expo Space Pricing Summary</h4>
+                            <What>
+                                <li>What’s Included with Regular Booths (10'x10')
+
+$3200 per booth. 
+$3000 for bulk rate per booth (4+)
+                                </li>One 8' skirted table, 2 chairs, 8' tall pipe & drape back wall with 3' side walls. 
+4 Exhibitor badges (additional 2 badges per booth ordered).
+10 General admission tickets ($450 value) to share with clients or staff. 
+Additional 5 tickets per booth.
+2 Mixer Event tickets to our exclusive networking function. Additional 1 ticket per booth ordered.
+One electrical power drop is included per company.
+Special equipment power requirements extra.
+Access to central dishwashing area.
+Basic Wifi. 
+<li>What's Included with a Startup/Small Business Booth (8'x6')</li>
+($1,200 per booth)
+
+One 6' skirted table, 2 chairs, 8' tall pipe & drape back wall with 3' side walls. 
+2 Exhibitor badges.
+5 General admission tickets ($225 value) to share with clients or staff. 
+2 Mixer Event tickets to our exclusive networking function. 
+Shared electrical power drop.
+Access to central dishwashing area.
+Basic Wifi.
+Limit 1 Startup Booth per company.
+To qualify for Startup/Small Business Booth:
+Must be under 2 years of operation
+Under 10 employees
+Under $1m in annual sales
+              <li>Deadlines & Discounts</li>
+<li>15% Discount paid by JULY 31st, 2026 (for returning exhibitors only)</li>
+<li>10% EARLY BIRD Discount paid by AUGUST 5th, 2026</li>
+                                <li>Corner Additions: $300 each</li>
+                                <li>Startup Booth Option (8'x6'): $1,200</li>
+                            </ul>
+                        </div>
+
+                        <div class="grid-2col margin-top-md">
+                            <div class="input-group">
+                                <label for="boothCount">Regular Booths Qty</label>
+                                <input type="number" id="boothCount" value="0" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="cornerCount">Corner Additions Qty</label>
+                                <input type="number" id="cornerCount" value="0" min="0">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="isStartupBooth">Are you applying for a Startup Booth?</label>
+                            <select id="isStartupBooth">
+                                <option value="No">No</option>
+                                <option value="Yes">Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="grid-2col">
+                            <div class="input-group">
+                                <label for="mixerTickets">Mixer Tickets ($60)</label>
+                                <input type="number" id="mixerTickets" value="0" min="0">
+                            </div>
+                            <div class="input-group">
+                                <label for="exhibitorBadges">Extra Badges ($40)</label>
+                                <input type="number" id="exhibitorBadges" value="0" min="0">
+                            </div>
+                        </div>
+
+                        <div class="invoice-summary-card">
+                            <h4>Live Fee Calculation Breakdown</h4>
+                            <div class="summary-line"><span>Regular Booth Space:</span><span id="calc-booths">$0.00</span></div>
+                            <div class="summary-line"><span>Corner Additions:</span><span id="calc-corners">$0.00</span></div>
+                            <div class="summary-line"><span>Startup Booth Option:</span><span id="calc-startup">$0.00</span></div>
+                            <div class="summary-line"><span>Networking Mixers:</span><span id="calc-mixer">$0.00</span></div>
+                            <div class="summary-line"><span>Extra Staff Badges:</span><span id="calc-badges">$0.00</span></div>
+                            <div class="summary-line total-highlight"><span>Grand Total (CAD):</span><span id="calc-grand-total">$0.00</span></div>
+                        </div>
+
+                        <div class="input-group checkbox-row">
+                            <input type="checkbox" id="insuranceAcknowledge">
+                            <label for="insuranceAcknowledge">I acknowledge that mandatory liability insurance is required. *</label>
+                        </div>
+                    </div>
+
+                    <div class="form-footer-nav">
+                        <button type="button" id="btn-prev" class="btn-secondary">Previous</button>
+                        <button type="button" id="btn-next" class="btn-primary">Next</button>
+                    </div>
+
+                    <div class="progress-section">
+                        <div class="progress-bar-container">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                        <span id="percent-label">20%</span>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </main>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: #f3f4f6; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1.5rem;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1000px;
+}
+
+.form-wrapper {
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    display: grid;
+    grid-template-columns: 260px 1fr; 
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+}
+
+.form-sidebar {
+    background: #111827;
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+}
+
+.brand-logo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    width: 90px;
+    margin-bottom: 2rem;
+}
+
+.brand-logo span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 900;
+    font-size: 1.4rem;
+    height: 42px;
+    width: 42px;
+    border-radius: 4px;
+}
+
+.brand-logo .n { background: #e63946; }
+.brand-logo .e { background: #1d3557; }
+.brand-logo .x { background: #5cb85c; }
+.brand-logo .t { background: #00b4d8; }
+
+.sub-brand {
+    grid-column: 1 / -1;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-top: 6px;
+}
+
+.sidebar-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 2.5rem;
+}
+
+.event-details {
+    margin-top: auto;
+    font-size: 0.8rem;
+    color: #9ca3af;
+}
+
+.event-details .dates { font-weight: 700; color: #ffffff; margin-bottom: 4px;}
+
+.form-content-area { padding: 3rem; }
+.form-step { display: none; }
+.form-step.active-step { display: block; }
+
+.section-divider-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #111827;
+    margin: 1.5rem 0 1rem 0;
+    border-bottom: 1px solid #f3f4f6;
+    padding-bottom: 0.5rem;
+}
+
+.margin-top-md { margin-top: 1rem; }
+.input-group { margin-bottom: 1.25rem; display: flex; flex-direction: column; }
+
+label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.4rem;
+}
+
+input[type="text"], input[type="number"], select, textarea {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    padding: 0.65rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    background-color: #f9fafb;
+}
+
+input:focus, select:focus { outline: none; border-color: #2563eb; background-color: #ffffff; }
+.grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.phone-wrapper { display: grid; grid-template-columns: 90px 1fr; gap: 0.5rem; }
+
+.checkbox-list-container, .radio-group-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+}
+
+.checkbox-list-container label, .radio-group-container label {
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.checkbox-row { flex-direction: row !important; gap: 0.5rem; margin-top: 1rem; }
+.info-rate-box { background-color: #f3f4f6; border: 1px solid #e5e7eb; padding: 1.25rem; border-radius: 4px; font-size: 0.85rem;}
+.info-rate-box h4 { margin-bottom: 0.5rem; }
+.info-rate-box ul { padding-left: 1.25rem; }
+
+.invoice-summary-card {
+    background-color: #f0fdf4;
+    border: 1px dashed #16a34a;
+    padding: 1.25rem;
+    border-radius: 4px;
+    margin: 1.5rem 0;
+}
+
+.invoice-summary-card h4 { font-size: 0.95rem; color: #166534; margin-bottom: 0.75rem; }
+.summary-line { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.4rem; }
+.total-highlight { font-weight: 700; border-top: 1px solid #bbf7d0; padding-top: 0.5rem; margin-top: 0.5rem; }
+
+.form-footer-nav { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 2rem; }
+
+button { font-size: 0.95rem; font-weight: 600; padding: 0.6rem 1.8rem; border-radius: 4px; cursor: pointer; border: none;}
+.btn-primary { background-color: #16a34a; color: white; }
+.btn-secondary { background-color: #ea580c; color: white; }
+
+.progress-section { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.progress-bar-container { width: 100%; height: 8px; background-color: #e5e7eb; border-radius: 10px; overflow: hidden; }
+.progress-fill { height: 100%; background-color: #16a34a; width: 20%; transition: width 0.3s ease; }
+#percent-label { font-size: 0.85rem; font-weight: 700; color: #6b7280; }
+
+@media (max-width: 768px) {
+    .form-wrapper { grid-template-columns: 1fr; }
+    .grid-2col { grid-template-columns: 1fr; gap: 0; }
+}
+    </style>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBGsWvTUpCk6-6WY0u4Evq9yDRHtpXKaI4",
+            authDomain: "next-expo-a014b.firebaseapp.com",
+            projectId: "next-expo-a014b",
+            storageBucket: "next-expo-a014b.firebasestorage.app",
+            messagingSenderId: "386737358659",
+            appId: "1:386737358659:web:3cbf65cf7fc49d68f611f6",
+            measurementId: "G-KQCEMP7E7P"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            let currentStep = 1;
+            const totalSteps = 5;
+
+            const steps = document.querySelectorAll('.form-step');
+            const btnNext = document.getElementById('btn-next');
+            const btnPrev = document.getElementById('btn-prev');
+            const progressFill = document.getElementById('progress-fill');
+            const percentLabel = document.getElementById('percent-label');
+
+            const boothCountInput = document.getElementById('boothCount');
+            const cornerCountInput = document.getElementById('cornerCount');
+            const isStartupBoothSelect = document.getElementById('isStartupBooth');
+            const mixerTicketsInput = document.getElementById('mixerTickets');
+            const exhibitorBadgesInput = document.getElementById('exhibitorBadges');
+
+            function calculateTotalFees() {
+                const regularRateStandard = 3200;
+                const regularRateBulk = 3000;
+                const cornerRate = 300;
+                const startupRate = 1200;
+                const mixerRate = 60;
+                const badgeRate = 40;
+
+                const booths = Math.max(0, parseInt(boothCountInput.value) || 0);
+                const corners = Math.max(0, parseInt(cornerCountInput.value) || 0);
+                const isStartup = isStartupBoothSelect.value === 'Yes';
+                const mixers = Math.max(0, parseInt(mixerTicketsInput.value) || 0);
+                const badges = Math.max(0, parseInt(exhibitorBadgesInput.value) || 0);
+
+                const boothsSubtotal = booths * ((booths >= 4) ? regularRateBulk : regularRateStandard);
+                const cornersSubtotal = corners * cornerRate;
+                const startupSubtotal = isStartup ? startupRate : 0;
+                const mixersSubtotal = mixers * mixerRate;
+                const badgesSubtotal = badges * badgeRate;
+
+                const grandTotal = boothsSubtotal + cornersSubtotal + startupSubtotal + mixersSubtotal + badgesSubtotal;
+
+                document.getElementById('calc-booths').textContent = `$${boothsSubtotal.toFixed(2)}`;
+                document.getElementById('calc-corners').textContent = `$${cornersSubtotal.toFixed(2)}`;
+                document.getElementById('calc-startup').textContent = `$${startupSubtotal.toFixed(2)}`;
+                document.getElementById('calc-mixer').textContent = `$${mixersSubtotal.toFixed(2)}`;
+                document.getElementById('calc-badges').textContent = `$${badgesSubtotal.toFixed(2)}`;
+                document.getElementById('calc-grand-total').textContent = `$${grandTotal.toFixed(2)}`;
+            }
+
+            function getSelectedValues(name) {
+                return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(input => input.value);
+            }
+
+            function collectFormData() {
+                return {
+                    companyName: document.getElementById('companyName')?.value.trim() || '',
+                    displayName: document.getElementById('displayName')?.value.trim() || '',
+                    companyWebsite: document.getElementById('companyWebsite')?.value.trim() || '',
+                    streetAddress: document.getElementById('streetAddress')?.value.trim() || '',
+                    city: document.getElementById('city')?.value.trim() || '',
+                    province: document.getElementById('province')?.value.trim() || '',
+                    country: document.getElementById('country')?.value.trim() || '',
+                    zip: document.getElementById('zip')?.value.trim() || '',
+                    firstName: document.getElementById('firstName')?.value.trim() || '',
+                    lastName: document.getElementById('lastName')?.value.trim() || '',
+                    title: document.getElementById('title')?.value.trim() || '',
+                    email: document.getElementById('email')?.value.trim() || '',
+                    countryCode: document.getElementById('countryCode')?.value || '',
+                    phone: document.getElementById('phone')?.value.trim() || '',
+                    phoneExt: document.getElementById('phoneExt')?.value.trim() || '',
+                    businessCategory: getSelectedValues('businessCategory'),
+                    dedicatedServices: getSelectedValues('dedicatedServices'),
+                    leadCapture: document.querySelector('input[name="leadCapture"]:checked')?.value || '',
+                    boothCount: Number(document.getElementById('boothCount')?.value || 0),
+                    cornerCount: Number(document.getElementById('cornerCount')?.value || 0),
+                    isStartupBooth: document.getElementById('isStartupBooth')?.value || 'No',
+                    mixerTickets: Number(document.getElementById('mixerTickets')?.value || 0),
+                    exhibitorBadges: Number(document.getElementById('exhibitorBadges')?.value || 0),
+                    insuranceAcknowledge: document.getElementById('insuranceAcknowledge')?.checked || false,
+                    submittedAt: serverTimestamp()
+                };
+            }
+
+            async function submitApplication() {
+                const submitButton = document.getElementById('btn-next');
+                if (submitButton) {
+                    submitButton.disabled = true;
+                    submitButton.textContent = 'Submitting...';
+                }
+
+                try {
+                    await addDoc(collection(db, 'exhibitorApplications'), collectFormData());
+                    alert('🎉 Success! Your application has been submitted.');
+                    window.location.reload();
+                } catch (error) {
+                    console.error('Firebase submission error:', error);
+                    alert('There was a problem submitting your application. Please try again.');
+                } finally {
+                    if (submitButton) {
+                        submitButton.disabled = false;
+                        submitButton.textContent = 'Submit Application';
+                    }
+                }
+            }
+
+            [boothCountInput, cornerCountInput, mixerTicketsInput, exhibitorBadgesInput].forEach(inp => {
+                if(inp) inp.addEventListener('input', calculateTotalFees);
+            });
+            if(isStartupBoothSelect) isStartupBoothSelect.addEventListener('change', calculateTotalFees);
+
+            function updateFormDisplay() {
+                steps.forEach(step => {
+                    step.style.display = (parseInt(step.dataset.step) === currentStep) ? 'block' : 'none';
+                });
+
+                btnPrev.style.visibility = (currentStep === 1) ? 'hidden' : 'visible';
+                btnNext.textContent = (currentStep === totalSteps) ? 'Submit Application' : 'Next';
+
+                const displayPercentage = currentStep * 20;
+                progressFill.style.width = `${displayPercentage}%`;
+                percentLabel.textContent = `${displayPercentage}%`;
+
+                if (currentStep === 5) calculateTotalFees();
+            }
+
+            function runStepValidation() {
+                let isValid = true;
+                if (currentStep === 1) {
+                    ['companyName', 'companyWebsite', 'streetAddress', 'city', 'province', 'country', 'zip'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el && !el.value.trim()) { el.style.borderColor = '#e63946'; isValid = false; }
+                        else if (el) el.style.borderColor = '#d1d5db';
+                    });
+                } 
+                else if (currentStep === 2) {
+                    ['firstName', 'lastName', 'title', 'email', 'phone'].forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el && !el.value.trim()) { el.style.borderColor = '#e63946'; isValid = false; }
+                        else if (el) el.style.borderColor = '#d1d5db';
+                    });
+                }
+                return isValid;
+            }
+
+            btnNext.onclick = async function() {
+                if (!runStepValidation()) { alert('Please complete all mandatory fields.'); return; }
+                if (currentStep < totalSteps) { currentStep++; updateFormDisplay(); } 
+                else { await submitApplication(); }
+            };
+
+            btnPrev.onclick = function() {
+                if (currentStep > 1) { currentStep--; updateFormDisplay(); }
+            };
+
+            updateFormDisplay();
+        });
+    </script>
+    </body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sponsor NEXT | NEXT Food Expo</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; padding: 50px 5%; }
+        .form-container { max-width: 650px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #00a4e4; margin-bottom: 10px; text-transform: uppercase; } /* Matching your Blue Button color */
+        p { color: #555; margin-bottom: 30px; font-size: 1.1rem; }
+        
+        label { display: block; margin-bottom: 8px; font-weight: bold; font-size: 0.9rem; }
+        input, textarea, select { width: 100%; padding: 12px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 2px; box-sizing: border-box; }
+        
+        .submit-btn { 
+            background: #00a4e4; /* Matches your blue sponsorship button */
+            color: white; padding: 18px; border: none; cursor: pointer; 
+            font-weight: bold; width: 100%; text-transform: uppercase; 
+            border-radius: 2px;
+        }
+        .submit-btn:hover { background: #008cc2; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>SPONSOR NEXT</h2>
+    <p>Get in front of industry leaders. We offer custom activation packages to elevate your brand's presence at the expo.</p>
+    
+    <form id="sponsorForm">
+        <label>Company Name</label>
+        <input type="text" id="companyName" required>
+
+        <label>Primary Contact Name</label>
+        <input type="text" id="contactName" required>
+
+        <label>Email Address</label>
+        <input type="email" id="email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone" required>
+
+        <label>Interested In (Sponsorship Type)</label>
+        <select id="sponsorType">
+            <option value="keynote">Keynote Stage Sponsor</option>
+            <option value="mixer">Networking Mixer Sponsor</option>
+            <option value="wifi">Tech/Wifi Sponsor</option>
+            <option value="custom">Custom Activation</option>
+        </select>
+
+        <label>Budget / Goals</label>
+        <textarea id="message" rows="4" placeholder="Tell us what you are looking to achieve..."></textarea>
+
+        <button type="submit" class="submit-btn">SUBMIT SPONSORSHIP INQUIRY</button>
+    </form>
+</div>
+
+<script type="module">
+    import { saveApplication } from './js/firebase-utils.js';
+
+    document.getElementById('sponsorForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const payload = {
+            companyName: document.getElementById('companyName').value.trim(),
+            contactName: document.getElementById('contactName').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            phone: document.getElementById('phone').value.trim(),
+            sponsorType: document.getElementById('sponsorType').value,
+            message: document.getElementById('message').value.trim()
+        };
+
+        try {
+            await saveApplication('sponsorApplications', payload);
+            alert('Thank you! Our sponsorship team will be in touch shortly.');
+            window.location.href = 'index.html';
+        } catch (error) {
+            console.error('Sponsor submission failed:', error);
+            alert('There was an error submitting your sponsorship request. Please try again.');
+        }
+    });
+</script>
+
+</body>
+</html>

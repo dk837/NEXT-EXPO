@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Programming | NEXT Food Expo</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; padding: 50px 5%; }
+        .prog-container { max-width: 900px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 4px; }
+        h2 { color: #000; text-transform: uppercase; margin-bottom: 30px; }
+        
+        .tabs { display: flex; gap: 10px; margin-bottom: 30px; }
+        .tab-btn { padding: 12px 25px; border: none; cursor: pointer; font-weight: bold; background: #eee; }
+        .tab-btn.active { background: #e52d2e; color: white; }
+
+        .schedule-day { display: none; }
+        .schedule-day.active { display: block; }
+
+        .event-row { display: flex; padding: 20px 0; border-bottom: 1px solid #eee; }
+        .time { min-width: 120px; font-weight: bold; color: #e52d2e; }
+        .details h4 { margin: 0 0 5px 0; }
+        .details p { margin: 0; color: #666; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="prog-container">
+    <h2>2026 EVENT PROGRAMMING</h2>
+    
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showDay('sun')">SUNDAY, SEPT 13</button>
+        <button class="tab-btn" onclick="showDay('mon')">MONDAY, SEPT 14</button>
+    </div>
+
+    <!-- SUNDAY SCHEDULE -->
+    <div id="sun" class="schedule-day active">
+        <div class="event-row">
+            <div class="time">10:00 AM</div>
+            <div class="details"><h4>Expo Floor Opens</h4><p>Explore the latest in food, tech, and equipment.</p></div>
+        </div>
+        <div class="event-row">
+            <div class="time">1:00 PM</div>
+            <div class="details"><h4>Culinary Innovation Keynote</h4><p>Featuring industry leaders shaping the future of dining.</p></div>
+        </div>
+        <div class="event-row">
+            <div class="time">4:00 PM</div>
+            <div class="details"><h4>Sunday Night Mixer</h4><p>Exclusive networking event for all attendees.</p></div>
+        </div>
+    </div>
+
+    <!-- MONDAY SCHEDULE -->
+    <div id="mon" class="schedule-day">
+        <div class="event-row">
+            <div class="time">10:00 AM</div>
+            <div class="details"><h4>Expo Floor Opens</h4><p>Day two networking and vendor discovery.</p></div>
+        </div>
+        <div class="event-row">
+            <div class="time">11:30 AM</div>
+            <div class="details"><h4>Tech & Labour Workshop</h4><p>Future-focused strategies for business growth.</p></div>
+        </div>
+    </div>
+</div>
+<div class="form-container">
+    <h2>SPEAKER SUBMISSION</h2>
+    <p>Help shape the future of Western Canada's hospitality industry.</p>
+    
+    <form id="speakerForm">
+        <label for="sessionTitle">Proposed Session Title</label>
+        <input type="text" id="sessionTitle" required>
+
+        <label for="sessionTrack">Track Selection</label>
+        <select id="sessionTrack">
+            <option>Culinary Innovation</option>
+            <option>Hospitality Technology</option>
+            <option>Business & Operations</option>
+            <option>Labour & HR</option>
+        </select>
+
+        <label for="sessionDescription">Session Description (Max 200 words)</label>
+        <textarea id="sessionDescription" rows="5" required></textarea>
+
+        <label for="speakerBio">Speaker Bio & Credentials</label>
+        <textarea id="speakerBio" rows="3" required></textarea>
+
+        <button type="submit" class="submit-btn">SUBMIT PROPOSAL</button>
+    </form>
+</div>
+
+<script type="module">
+        import { saveApplication } from './js/firebase-utils.js';
+
+        document.getElementById('speakerForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const payload = {
+                sessionTitle: document.getElementById('sessionTitle').value.trim(),
+                sessionTrack: document.getElementById('sessionTrack').value,
+                sessionDescription: document.getElementById('sessionDescription').value.trim(),
+                speakerBio: document.getElementById('speakerBio').value.trim()
+            };
+
+            try {
+                await saveApplication('programmingApplications', payload);
+                alert('Your speaker proposal has been submitted successfully.');
+                window.location.href = 'index.html';
+            } catch (error) {
+                console.error('Programming submission failed:', error);
+                alert('There was a problem submitting your proposal. Please try again.');
+            }
+        });
+</script>
+
+<script>
+        function showDay(day) {
+            document.querySelectorAll('.schedule-day').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(day).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }</script>
+
+</body>
+</html>

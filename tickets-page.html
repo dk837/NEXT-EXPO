@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Buy Tickets | NEXT Food Expo</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f4; padding: 50px 5%; }
+        .ticket-container { max-width: 900px; margin: 0 auto; text-align: center; }
+        h2 { color: #000; margin-bottom: 40px; text-transform: uppercase; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        
+        .ticket-card { background: #fff; padding: 40px; border-radius: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .price { font-size: 2.5rem; font-weight: bold; color: #88c63e; margin: 20px 0; }
+        
+        .buy-btn { 
+            display: inline-block; background: #88c63e; color: white; 
+            padding: 15px 30px; text-decoration: none; font-weight: bold; 
+            border-radius: 2px; text-transform: uppercase;
+        }
+        .buy-btn:hover { background: #76af36; }
+        
+        .icon { font-size: 3rem; margin-bottom: 20px; display: block; }
+    </style>
+</head>
+<body>
+
+<div class="ticket-container">
+    <h2>SELECT YOUR PASS</h2>
+    
+    <div class="grid">
+        <!-- Industry Pass -->
+        <div class="ticket-card">
+            <span class="icon">👔</span>
+            <h3>Industry Professional</h3>
+            <p>Access to all areas, seminars, and networking events.</p>
+            <div class="price">$75</div>
+            <a href="checkout-link-1" class="buy-btn">BUY TICKETS</a>
+        </div>
+
+        <!-- General Admission -->
+        <div class="ticket-card">
+            <span class="icon">🎟️</span>
+            <h3>General Admission</h3>
+            <p>Full expo floor access for both days.</p>
+            <div class="price">$45</div>
+            <a href="checkout-link-2" class="buy-btn">BUY TICKETS</a>
+        </div>
+    </div>
+</div>
+<div class="ticket-container">
+    <h2>SELECT YOUR PASS</h2>
+    <form id="ticketForm">
+        <div class="grid">
+            <!-- Industry Pass -->
+            <div class="ticket-card">
+                <h3>Industry Professional ($75)</h3>
+                <input type="number" id="qtyIndustry" value="0" min="0" onchange="calculateTotal()">
+            </div>
+
+            <!-- General Admission -->
+            <div class="ticket-card">
+                <h3>General Admission ($45)</h3>
+                <input type="number" id="qtyGeneral" value="0" min="0" onchange="calculateTotal()">
+            </div>
+        </div>
+
+        <div style="margin: 40px 0; font-size: 1.5rem; font-weight: bold;">
+            Total: $<span id="totalDisplay">0</span>
+        </div>
+
+        <!-- Contact Fields -->
+        <input type="text" id="buyerName" placeholder="Full Name" required style="width: 100%; padding: 10px; margin-bottom: 10px;">
+        <input type="email" id="buyerEmail" placeholder="Email Address" required style="width: 100%; padding: 10px; margin-bottom: 10px;">
+        
+        <button type="submit" class="buy-btn">SUBMIT & PAY</button>
+    </form>
+</div>
+
+<script type="module">
+    import { saveApplication } from './js/firebase-utils.js';
+
+    const IND_PRICE = 75;
+    const GEN_PRICE = 45;
+    const qtyIndustry = document.getElementById('qtyIndustry');
+    const qtyGeneral = document.getElementById('qtyGeneral');
+    const totalDisplay = document.getElementById('totalDisplay');
+
+    function calculateTotal() {
+        const indQty = Number(qtyIndustry.value || 0);
+        const genQty = Number(qtyGeneral.value || 0);
+        let total = (indQty * IND_PRICE) + (genQty * GEN_PRICE);
+
+        if (indQty + genQty >= 10) {
+            total = total * 0.9;
+        }
+
+        totalDisplay.innerText = total.toFixed(2);
+    }
+
+    qtyIndustry.addEventListener('change', calculateTotal);
+    qtyGeneral.addEventListener('change', calculateTotal);
+
+    document.getElementById('ticketForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const indQty = Number(qtyIndustry.value || 0);
+        const genQty = Number(qtyGeneral.value || 0);
+        const totalAmount = Number(totalDisplay.innerText || 0);
+
+        const payload = {
+            industryQuantity: indQty,
+            generalQuantity: genQty,
+            totalAmount,
+            buyerName: document.getElementById('buyerName').value.trim(),
+            buyerEmail: document.getElementById('buyerEmail').value.trim()
+        };
+
+        try {
+            await saveApplication('ticketApplications', payload);
+            alert('Order submitted! Redirecting to secure payment...');
+            // TODO: replace the following line with your real payment gateway redirect.
+            window.location.href = 'index.html';
+        } catch (error) {
+            console.error('Ticket order submission failed:', error);
+            alert('There was a problem submitting your ticket order. Please try again.');
+        }
+    });
+
+    calculateTotal();
+</script>
+</body>
+</html>
